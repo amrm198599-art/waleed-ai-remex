@@ -27,7 +27,7 @@ jobs:
           if [ -f settings.gradle.kts ] || [ -f settings.gradle ]; then
             echo "Project found in repo root"
           else
-            ZIP=$(ls -1t *.zip 2>/dev/null | head -n 1 || true)
+            ZIP=$(ls -1 *.zip 2>/dev/null | head -n 1 || true)
             if [ -z "$ZIP" ]; then
               echo "::error::No project found. Upload the project files or a .zip to the repo root"; exit 1
             fi
@@ -53,13 +53,13 @@ jobs:
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ -x "$SDKM" ]; then
             yes | "$SDKM" --licenses > /dev/null 2>&1 || true
-            "$SDKM" "platforms;android-35" "build-tools;35.0.0" > /dev/null || true
+            "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null || true
           fi
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
+          gradle-version: 8.11.1
 
       - name: Decode keystore
         env:
